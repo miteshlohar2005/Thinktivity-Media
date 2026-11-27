@@ -13,10 +13,10 @@ const workItems = [
     },
     {
         index: '02',
-        title: 'AGENXY CLIENTS BEFORE AND AFTER',
+        title: 'THINKTIVITY MEDIA CAMPAIGNS',
         category: 'Agency Work',
         metric: 'Brand Content',
-        href: 'https://www.instagram.com/agenxy.media',
+        href: 'https://www.instagram.com/thinktivity.media/',
         description: 'Professional client content and campaigns'
     },
     {

@@ -345,10 +345,10 @@
 .btn-brand-contrast {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.65rem;
     padding: 0.85rem 1.65rem;
     background: #FFF8EE;
-    color: #0B291E;
+    color: #0B291E !important;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
     font-weight: 600;
@@ -362,8 +362,46 @@
 
 .btn-brand-contrast:hover {
     background: var(--color-accent-pink, #E86D85);
-    color: #FFF8EE;
+    color: #FFF8EE !important;
     transform: translateY(-2px);
+}
+
+.creator-opp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.85rem 1.65rem;
+    background: #FFF8EE;
+    color: var(--color-primary-dark-green, #153F30) !important;
+    border: 1.5px solid var(--color-primary-dark-green, #153F30);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 3px;
+    align-self: flex-start;
+    transition: all 0.3s var(--ease-out);
+}
+
+.creator-opp-btn:hover {
+    background: var(--color-primary-dark-green, #153F30);
+    color: #FFF8EE !important;
+    transform: translateY(-2px);
+}
+
+.cta-arrow-icon {
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.btn-brand-contrast:hover .cta-arrow-icon,
+.creator-opp-btn:hover .cta-arrow-icon,
+.intro-link:hover .cta-arrow-icon,
+.services-action-row a:hover .cta-arrow-icon,
+.concepts-action-row a:hover .cta-arrow-icon {
+    transform: translate(2px, -2px);
 }
 
 .duo-card-visual {

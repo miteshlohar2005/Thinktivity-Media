@@ -149,6 +149,32 @@ a {
     text-decoration: none;
 }
 
+/* SKIP TO CONTENT LINK FOR KEYBOARD ACCESSIBILITY */
+.skip-to-content {
+    position: fixed;
+    top: -120px;
+    left: 1.5rem;
+    background: var(--color-surface-deep-green, #0B291E);
+    color: #FFF8EE !important;
+    padding: 0.85rem 1.5rem;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.04em;
+    border: 2px solid var(--color-accent-pink, #E86D85);
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(11, 41, 30, 0.4);
+    z-index: 99999;
+    text-decoration: none;
+    transition: top 0.25s var(--ease-out);
+}
+
+.skip-to-content:focus {
+    top: 1.5rem;
+    outline: 3px solid var(--color-accent-pink, #E86D85);
+    outline-offset: 3px;
+}
+
 /* ACCESSIBLE FOCUS INDICATORS */
 a:focus-visible,
 button:focus-visible,

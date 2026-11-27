@@ -29,7 +29,7 @@ const iconMap = {
   Sparkles
 }
 
-// 1. Agency Introduction Section with Photography
+// 1. Agency Introduction Section with Authentic Brand-Creator Collaboration Photo
 export function AgencyIntro() {
   return (
     <section className="agency-intro-section" aria-label="Agency Introduction">
@@ -52,7 +52,7 @@ export function AgencyIntro() {
             <div className="intro-footer-action">
               <Link to="/about" className="intro-link">
                 <span>Learn More About Our Agency</span>
-                <ArrowRight size={18} />
+                <ArrowRight size={18} className="cta-arrow-icon" />
               </Link>
             </div>
           </div>
@@ -60,8 +60,8 @@ export function AgencyIntro() {
           <div className="intro-image-col">
             <div className="intro-image-frame">
               <img
-                src="/images/creator-recording.jpg"
-                alt="Digital creator recording video content on set"
+                src="/images/brand-creator-collab.jpg"
+                alt="Brand marketing representative collaborating directly with a content creator"
                 className="intro-photo"
                 loading="lazy"
               />
@@ -112,7 +112,7 @@ export function HomeServicesOverview() {
         <div className="services-action-row">
           <Link to="/services" className="btn btn-primary">
             <span>Explore All 7 Services</span>
-            <ArrowRight size={18} />
+            <ArrowRight size={18} className="cta-arrow-icon" />
           </Link>
         </div>
       </div>
@@ -126,7 +126,7 @@ export function BrandsAndInfluencers() {
     <section className="brands-influencers-section" aria-label="For Brands and Creators">
       <div className="container">
         <div className="duo-grid">
-          {/* For Brands Card (Deep Green Surface) */}
+          {/* For Brands Card (Deep Green Surface with Campaign Planning Photography) */}
           <div className="duo-card for-brands-card">
             <div className="duo-card-content">
               <div className="duo-badge mono">
@@ -160,21 +160,21 @@ export function BrandsAndInfluencers() {
 
               <Link to="/for-brands" className="btn btn-brand-contrast">
                 <span>Explore Brand Opportunities</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="cta-arrow-icon" />
               </Link>
             </div>
 
             <div className="duo-card-visual">
               <img
-                src="/images/brand-collab.jpg"
-                alt="Brand marketing team strategizing campaign collaboration"
+                src="/images/brands-campaign-planning.jpg"
+                alt="Brand campaign planning and creative strategy collaboration"
                 className="duo-visual-img"
                 loading="lazy"
               />
             </div>
           </div>
 
-          {/* For Influencers Card (Warm Cream Surface) */}
+          {/* For Influencers Card (Warm Cream Surface with Creator Recording Photo) */}
           <div className="duo-card for-creators-card">
             <div className="duo-card-content">
               <div className="duo-badge mono accent">
@@ -206,16 +206,16 @@ export function BrandsAndInfluencers() {
                 </li>
               </ul>
 
-              <Link to="/for-influencers" className="btn btn-outline">
+              <Link to="/for-influencers" className="btn btn-outline creator-opp-btn">
                 <span>Explore Creator Opportunities</span>
-                <ArrowRight size={16} />
+                <ArrowRight size={16} className="cta-arrow-icon" />
               </Link>
             </div>
 
             <div className="duo-card-visual">
               <img
-                src="/images/creator-community.jpg"
-                alt="Digital creators collaborating on social media content"
+                src="/images/creator-social-recording.jpg"
+                alt="Social media content creator recording video content"
                 className="duo-visual-img"
                 loading="lazy"
               />
@@ -227,28 +227,28 @@ export function BrandsAndInfluencers() {
   )
 }
 
-// 4. Featured Campaign Concepts Section with Photography
+// 4. Featured Campaign Concepts Section with Authentic Concept Photography
 export function FeaturedCampaignConcepts() {
   const concepts = [
     {
       type: 'Influencer Product Promotion',
       tag: 'CAMPAIGN CONCEPT',
       image: '/images/concept-product.jpg',
-      alt: 'Creator reviewing and demonstrating skincare and beauty product',
+      alt: 'Influencer unboxing and reviewing product for social campaign demonstration',
       desc: 'Structured creator unboxings and authentic application showcases highlighting unique product features, benefit storytelling, and direct consumer engagement.'
     },
     {
       type: 'Lifestyle Brand Collaboration',
       tag: 'CAMPAIGN CONCEPT',
       image: '/images/concept-lifestyle.jpg',
-      alt: 'Lifestyle creator showcasing travel and wellness brand experience',
+      alt: 'Lifestyle creator producing organic brand sponsorship integration demonstration',
       desc: 'Integrated lifestyle integrations where brand offerings are naturally woven into daily creator vlogs, routines, and aspirational aesthetics.'
     },
     {
       type: 'UGC Content Campaign',
       tag: 'DEMONSTRATION',
-      image: '/images/concept-ugc.jpg',
-      alt: 'User-generated mobile video content recorded for social feed',
+      image: '/images/ugc-product-review.jpg',
+      alt: 'Creator demonstrating beauty and skincare product review for UGC social media advertisement demonstration',
       desc: 'High-energy, short-form creator-generated assets produced natively for vertical social algorithms, paid ad creatives, and high-retention storytelling.'
     }
   ]
@@ -295,7 +295,7 @@ export function FeaturedCampaignConcepts() {
         <div className="concepts-action-row">
           <Link to="/campaigns" className="btn btn-primary">
             <span>Explore Our Work</span>
-            <ArrowRight size={18} />
+            <ArrowRight size={18} className="cta-arrow-icon" />
           </Link>
         </div>
       </div>

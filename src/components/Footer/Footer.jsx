@@ -1,99 +1,181 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Mail, Copy, Check, ExternalLink, ArrowRight } from 'lucide-react'
 import './Footer.css'
 
 function Footer() {
-    const footerRef = useRef(null)
     const [copied, setCopied] = useState(false)
+    const [copyError, setCopyError] = useState(false)
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible')
-                    }
-                })
-            },
-            { threshold: 0.2 }
-        )
+    const officialEmail = 'thinktivitymedia01@gmail.com'
+    const officialInstagramUrl = 'https://www.instagram.com/thinktivity.media/'
 
-        const elements = footerRef.current?.querySelectorAll('.reveal')
-        elements?.forEach(el => observer.observe(el))
-
-        return () => observer.disconnect()
-    }, [])
-
-    const handleCopyEmail = () => {
-        navigator.clipboard.writeText('thinktivitymedia01@gmail.com');
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+    const handleCopyEmail = async () => {
+        try {
+            if (navigator?.clipboard?.writeText) {
+                await navigator.clipboard.writeText(officialEmail)
+                setCopied(true)
+                setCopyError(false)
+                setTimeout(() => setCopied(false), 2000)
+            } else {
+                const textArea = document.createElement('textarea')
+                textArea.value = officialEmail
+                textArea.style.position = 'fixed'
+                textArea.style.left = '-999999px'
+                document.body.appendChild(textArea)
+                textArea.focus()
+                textArea.select()
+                const successful = document.execCommand('copy')
+                document.body.removeChild(textArea)
+                if (successful) {
+                    setCopied(true)
+                    setCopyError(false)
+                    setTimeout(() => setCopied(false), 2000)
+                } else {
+                    setCopyError(true)
+                }
+            }
+        } catch {
+            setCopyError(true)
+            setTimeout(() => setCopyError(false), 2500)
+        }
     }
 
-    const navigationLinks = [
+    const quickLinks = [
         { label: 'Home', path: '/' },
         { label: 'About Us', path: '/about' },
         { label: 'Services', path: '/services' },
-        { label: 'For Brands', path: '/for-brands' },
-        { label: 'For Influencers', path: '/for-influencers' },
         { label: 'Our Work / Campaigns', path: '/campaigns' },
         { label: 'Contact Us', path: '/contact' }
     ]
 
+    const collaborateLinks = [
+        { label: 'For Brands', path: '/for-brands' },
+        { label: 'For Influencers', path: '/for-influencers' }
+    ]
+
     return (
-        <footer className="footer" ref={footerRef}>
-            <div className="container footer-container reveal">
-                
-                {/* Top Section */}
-                <div className="footer-top">
-                    <div className="footer-top-left">
-                        <div className="footer-brand-block">
-                            <span className="footer-brand-title">Thinktivity Media</span>
-                            <span className="footer-tagline">Strategy • Creativity • Impact</span>
+        <footer className="footer" role="contentinfo">
+            <div className="container footer-container">
+                {/* 4-Column Desktop Layout */}
+                <div className="footer-top-grid">
+                    {/* COLUMN 1 — BRAND */}
+                    <div className="footer-col footer-col-brand">
+                        <Link to="/" className="footer-logo-link" aria-label="Thinktivity Media Home">
+                            <span className="footer-brand-title">
+                                THINKTIVITY <span className="footer-brand-sub">MEDIA</span>
+                            </span>
+                        </Link>
+                        <div className="footer-tagline-wrap">
+                            <span className="footer-tagline mono">Strategy • Creativity • Impact</span>
                         </div>
                         <p className="footer-desc">
-                            Premier influencer marketing agency empowering brands and creators with data-driven strategy and impactful storytelling.
+                            Connecting brands and creators through strategic influencer marketing and authentic storytelling.
                         </p>
-                        <div className="footer-actions">
-                            <button onClick={handleCopyEmail} className="footer-btn footer-btn-outline" aria-label="Copy email address">
-                                <i className={copied ? "ri-check-line" : "ri-mail-line"}></i> {copied ? "Email Copied!" : "thinktivitymedia01@gmail.com"}
-                            </button>
-                            <div className="footer-socials">
-                                <a href="https://www.instagram.com/thinktivity.media/" target="_blank" rel="noopener noreferrer" className="social-circle" aria-label="Thinktivity Media Instagram">
-                                    <i className="ri-instagram-line"></i>
-                                </a>
-                                <a href="mailto:thinktivitymedia01@gmail.com" className="social-circle" aria-label="Send email to Thinktivity Media">
-                                    <i className="ri-mail-send-line"></i>
-                                </a>
-                            </div>
+                        <div className="footer-agency-pill mono">
+                            <span className="pill-dot"></span>
+                            <span>INFLUENCER MARKETING AGENCY</span>
                         </div>
                     </div>
 
-                    <div className="footer-top-right">
-                        <span className="footer-nav-heading mono">Navigation</span>
-                        <ul className="footer-nav-list">
-                            {navigationLinks.map(link => (
+                    {/* COLUMN 2 — QUICK LINKS */}
+                    <div className="footer-col footer-col-nav">
+                        <span className="footer-col-heading mono">Quick Links</span>
+                        <ul className="footer-links-list">
+                            {quickLinks.map(link => (
                                 <li key={link.path}>
-                                    <Link to={link.path} className="footer-nav-link">
-                                        {link.label}
+                                    <Link to={link.path} className="footer-link">
+                                        <ArrowRight size={13} className="footer-link-icon" />
+                                        <span>{link.label}</span>
                                     </Link>
                                 </li>
                             ))}
                         </ul>
                     </div>
+
+                    {/* COLUMN 3 — COLLABORATE */}
+                    <div className="footer-col footer-col-collaborate">
+                        <span className="footer-col-heading mono">Collaborate</span>
+                        <ul className="footer-links-list">
+                            {collaborateLinks.map(link => (
+                                <li key={link.path}>
+                                    <Link to={link.path} className="footer-link">
+                                        <ArrowRight size={13} className="footer-link-icon" />
+                                        <span>{link.label}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
+                    {/* COLUMN 4 — GET IN TOUCH */}
+                    <div className="footer-col footer-col-contact">
+                        <span className="footer-col-heading mono">Get In Touch</span>
+                        <div className="footer-contact-items">
+                            {/* Official Email Link & Copy Action */}
+                            <div className="footer-touch-item">
+                                <span className="touch-label mono">EMAIL</span>
+                                <a
+                                    href={`mailto:${officialEmail}`}
+                                    className="footer-touch-value footer-link"
+                                    aria-label={`Send email to ${officialEmail}`}
+                                >
+                                    <Mail size={14} className="touch-icon" />
+                                    <span>{officialEmail}</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={handleCopyEmail}
+                                    className="footer-copy-btn"
+                                    aria-label="Copy email address"
+                                >
+                                    {copied ? (
+                                        <>
+                                            <Check size={13} color="#E86D85" />
+                                            <span className="mono">Copied!</span>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <Copy size={13} />
+                                            <span className="mono">Copy Email</span>
+                                        </>
+                                    )}
+                                </button>
+                                {copyError && (
+                                    <span className="footer-copy-error mono">Please copy manually</span>
+                                )}
+                            </div>
+
+                            {/* Instagram Profile */}
+                            <div className="footer-touch-item">
+                                <span className="touch-label mono">INSTAGRAM</span>
+                                <a
+                                    href={officialInstagramUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="footer-touch-value footer-link"
+                                    aria-label="Visit Thinktivity Media Instagram (opens in new tab)"
+                                >
+                                    <i className="ri-instagram-line touch-icon-insta"></i>
+                                    <span>@thinktivity.media</span>
+                                    <ExternalLink size={12} className="external-icon" />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="footer-divider"></div>
 
-                {/* Bottom Section */}
+                {/* BOTTOM BAR */}
                 <div className="footer-bottom">
-                    <p className="footer-copyright">© 2026 Thinktivity Media. All rights reserved.</p>
-                    <div className="footer-badges">
+                    <p className="footer-copyright">
+                        © {new Date().getFullYear()} Thinktivity Media. All rights reserved.
+                    </p>
+                    <div className="footer-meta-badges">
                         <span className="footer-badge">
-                            <span className="badge-label mono">AGENCY</span> Influencer Marketing
-                        </span>
-                        <span className="footer-badge">
-                            <span className="badge-label mono">TAGLINE</span> Strategy • Creativity • Impact
+                            <span className="badge-dot-pink"></span>
+                            <span className="mono">Strategy • Creativity • Impact</span>
                         </span>
                     </div>
                 </div>

@@ -2,72 +2,52 @@
 
 > Strategy • Creativity • Impact
 
-Thinktivity Media is an influencer marketing agency connecting high-growth brands with influential creators through data-driven strategy, creative direction, and campaign execution.
+Thinktivity Media is a modern influencer marketing agency connecting businesses with relevant creators and digital influencers to engineer authentic storytelling, engaging content, and measurable digital influence.
 
 ---
 
-## Brand Overview
+## Official Brand Details
 
 - **Company Name:** Thinktivity Media
 - **Tagline:** Strategy • Creativity • Impact
 - **Business Type:** Influencer Marketing Agency
 - **Official Email:** [thinktivitymedia01@gmail.com](mailto:thinktivitymedia01@gmail.com)
-- **Official Instagram:** [thinktivity.media](https://www.instagram.com/thinktivity.media/)
+- **Official Instagram:** [@thinktivity.media](https://www.instagram.com/thinktivity.media/)
 
 ---
 
-## Technology Stack
+## Core Services
 
-- **Framework:** React 19
-- **Bundler:** Vite 7
-- **Styling:** Tailwind CSS & PostCSS
-- **WebGL / 3D Graphics:** Three.js, React Three Fiber, Postprocessing
-- **Fonts:** Clash Display, Satoshi, JetBrains Mono
-- **Icons:** Remix Icon
-
----
-
-## Project Structure
-
-```bash
-Thinktivity-Media/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   │   ├── Button/
-│   │   ├── CurvedLoop/
-│   │   ├── Dither/
-│   │   ├── Footer/
-│   │   ├── GlassSurface/
-│   │   ├── Header/
-│   │   ├── Hero/
-│   │   ├── Narrative/
-│   │   ├── Testimonial/
-│   │   └── Work/
-│   ├── lib/
-│   ├── App.css
-│   ├── App.jsx
-│   ├── index.css
-│   └── main.jsx
-├── brand_identity.md
-├── package.json
-└── vite.config.js
-```
+1. **Influencer Discovery** — Identifying and vetting relevant creators aligned with brand positioning.
+2. **Brand Collaborations** — Strategic partnership facilitation and multi-platform ambassadorships.
+3. **Product Promotions** — Creative unboxings, genuine product demonstrations, and reviews.
+4. **Campaign Strategy** — Comprehensive goal-oriented marketing roadmaps and audience targeting.
+5. **Social Media Promotions** — Coordinated creator waves on Instagram, TikTok, and YouTube.
+6. **Review and Unboxing Videos** — Detailed product showcases emphasizing authentic user experience.
+7. **User-Generated Content (UGC)** — Conversion-focused short-form vertical assets for paid and organic feeds.
 
 ---
 
-## Attribution & Credits
+## Technical Stack & Architecture
 
-- Upstream design and codebase foundations by [Aryan Sharma](https://github.com/aryanjohnsharma).
-- Re-architected and maintained for Thinktivity Media.
+- **Framework:** React 19 (SPA with client-side routing)
+- **Routing:** React Router v7 (`react-router-dom`)
+- **Bundler:** Vite 7 with route-based code splitting (`React.lazy` and `Suspense`)
+- **Styling:** Tailwind CSS, PostCSS & CSS Custom Properties
+- **Typography:** Clash Display (Display Headlines), Satoshi (Body), JetBrains Mono (Badges)
+- **Icons:** Lucide React & Remix Icon
+- **SEO & Structured Data:** Semantic HTML5, Schema.org JSON-LD (Organization, WebSite, Breadcrumbs), Open Graph & Twitter Cards
+
+---
+
+## Deployment & Production Configuration
+
+- **Environment Variable:** Set `VITE_SITE_URL` in your hosting dashboard (e.g. `https://your-domain.com`) to generate absolute canonical URLs and Open Graph tags.
+- **Sitemap & Robots:** Located at `public/sitemap.xml` and `public/robots.txt`. Update the domain placeholder in both files once the custom domain is active.
+- **SPA Routing:** Configured for Vercel deployment via `vercel.json` rewrites.
 
 ---
 
 ## License
 
-This project is open-source software provided under the terms of the **MIT License**.
-
-Copyright (c) 2024-2026 Aryan Sharma and Thinktivity Media contributors.
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to standard MIT conditions.
+This project is licensed under the MIT License.

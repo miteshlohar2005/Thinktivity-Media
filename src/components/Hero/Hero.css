@@ -4,14 +4,14 @@
     min-height: calc(100dvh - 60px);
     display: flex;
     align-items: center;
-    padding: 7rem 0 3.5rem;
+    padding: 6.5rem 0 3rem;
     position: relative;
     background: transparent;
 }
 
 .hero-editorial-container {
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
+    grid-template-columns: 1.15fr 0.85fr;
     gap: 3.5rem;
     align-items: center;
 }
@@ -36,7 +36,7 @@
     font-weight: 600;
     letter-spacing: 0.14em;
     color: var(--color-primary-dark-green, #153F30);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .eyebrow-dot {
@@ -49,10 +49,10 @@
 /* Typography Refinement: Clean, expansive, legible tracking */
 .hero-editorial-title {
     font-family: 'Clash Display', sans-serif;
-    font-size: clamp(2.3rem, 4.8vw, 4.1rem);
+    font-size: clamp(2.3rem, 4.6vw, 4rem);
     font-weight: 700;
-    line-height: 1.14;
-    letter-spacing: 0.01em;
+    line-height: 1.15;
+    letter-spacing: 0.015em;
     word-spacing: 0.08em;
     color: var(--color-primary-dark-green, #153F30);
     margin-bottom: 1.15rem;
@@ -61,7 +61,7 @@
 .text-highlight {
     color: var(--color-accent-dark-pink, #B63757);
     display: inline-block;
-    letter-spacing: 0.01em;
+    letter-spacing: 0.015em;
 }
 
 .hero-tagline-strip {
@@ -97,13 +97,15 @@
     gap: 1.25rem;
     flex-wrap: wrap;
     margin-bottom: 2.5rem;
+    align-items: center;
 }
 
 .hero-cta-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.65rem;
-    padding: 0.95rem 1.75rem;
+    padding: 0.95rem 1.85rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
     font-weight: 600;
@@ -114,33 +116,42 @@
     transition: all 0.3s var(--ease-out);
 }
 
+.cta-arrow-icon {
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.hero-cta-btn:hover .cta-arrow-icon {
+    transform: translate(2px, -2px);
+}
+
 .primary-brand-btn {
     background: var(--color-primary-dark-green, #153F30);
-    color: #FFF8EE;
+    color: #FFF8EE !important;
     box-shadow: 0 10px 25px rgba(21, 63, 48, 0.18);
     border: 1px solid var(--color-primary-dark-green, #153F30);
 }
 
 .primary-brand-btn:hover {
     background: #0B291E;
+    color: #FFF8EE !important;
     transform: translateY(-2px);
     box-shadow: 0 14px 32px rgba(21, 63, 48, 0.28);
-    color: #FFF8EE;
 }
 
 .secondary-creator-btn {
-    background: rgba(255, 248, 238, 0.9);
-    color: var(--color-primary-dark-green, #153F30);
-    border: 1px solid rgba(21, 63, 48, 0.22);
-    box-shadow: 0 6px 20px rgba(21, 63, 48, 0.05);
+    background: #FFF8EE;
+    color: var(--color-primary-dark-green, #153F30) !important;
+    border: 1.5px solid var(--color-primary-dark-green, #153F30);
+    box-shadow: 0 6px 20px rgba(21, 63, 48, 0.06);
 }
 
 .secondary-creator-btn:hover {
-    background: #FFF8EE;
-    border-color: var(--color-accent-pink, #E86D85);
-    color: var(--color-accent-dark-pink, #B63757);
+    background: #153F30;
+    border-color: #153F30;
+    color: #FFF8EE !important;
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(232, 109, 133, 0.15);
+    box-shadow: 0 10px 25px rgba(21, 63, 48, 0.2);
 }
 
 /* Metrics Strip */
@@ -148,7 +159,7 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding-top: 1.75rem;
+    padding-top: 1.5rem;
     border-top: 1px solid rgba(21, 63, 48, 0.12);
     width: 100%;
 }
@@ -160,7 +171,7 @@
 }
 
 .metric-val {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--color-primary-dark-green, #153F30);
     letter-spacing: 0.06em;
@@ -190,7 +201,8 @@
     position: relative;
     width: 100%;
     max-width: 440px;
-    padding: 1.5rem 0;
+    padding-top: 15px;
+    padding-bottom: 20px;
 }
 
 /* Editorial Photography Frame */
@@ -209,7 +221,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center 15%;
     display: block;
     transition: transform 0.6s var(--ease-out);
 }
@@ -221,20 +233,21 @@
 .hero-img-gradient-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(11, 41, 30, 0.05) 0%, rgba(11, 41, 30, 0.75) 100%);
+    background: linear-gradient(180deg, rgba(11, 41, 30, 0) 35%, rgba(11, 41, 30, 0.88) 100%);
     pointer-events: none;
 }
 
 .hero-photo-caption {
     position: absolute;
-    bottom: 1.75rem;
-    left: 1.75rem;
-    right: 1.75rem;
+    bottom: 4.8rem;
+    left: 1.5rem;
+    right: 1.5rem;
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
     z-index: 2;
     color: #FFF8EE;
+    pointer-events: none;
 }
 
 .caption-badge {
@@ -261,15 +274,15 @@
     letter-spacing: 0.06em;
 }
 
-/* Floating Cards - Positioned outside of text flow */
+/* Floating Cards - Positioned outside image text */
 .comp-card {
-    background: rgba(255, 248, 238, 0.96);
+    background: rgba(255, 248, 238, 0.98);
     border: 1px solid rgba(21, 63, 48, 0.14);
     border-radius: 8px;
-    box-shadow: 0 14px 35px rgba(21, 63, 48, 0.1);
+    box-shadow: 0 14px 35px rgba(21, 63, 48, 0.12);
     backdrop-filter: blur(12px);
     position: absolute;
-    z-index: 3;
+    z-index: 4;
     padding: 0.75rem 1.1rem;
     transition: transform 0.3s var(--ease-out);
 }
@@ -280,7 +293,7 @@
 
 .top-float {
     top: 0;
-    right: -18px;
+    right: -15px;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -318,8 +331,8 @@
 }
 
 .bottom-float {
-    bottom: 0.5rem;
-    left: -20px;
+    bottom: 0;
+    left: -15px;
     display: flex;
     align-items: center;
     gap: 0.75rem;
@@ -347,7 +360,7 @@
 @media (max-width: 1024px) {
     .hero-editorial-container {
         grid-template-columns: 1fr;
-        gap: 3.5rem;
+        gap: 3rem;
     }
 
     .hero-col-left {
@@ -359,8 +372,7 @@
     }
 
     .composition-wrap {
-        max-width: 400px;
-        padding: 0;
+        max-width: 420px;
     }
 
     .hero-photo-frame {
@@ -369,18 +381,18 @@
 
     .top-float {
         right: 0;
-        top: -12px;
+        top: -10px;
     }
 
     .bottom-float {
         left: 0;
-        bottom: -12px;
+        bottom: -10px;
     }
 }
 
 @media (max-width: 640px) {
     .hero-editorial {
-        padding: 6rem 0 2.5rem;
+        padding: 5.5rem 0 2rem;
     }
 
     .hero-editorial-cta-group {
@@ -390,7 +402,6 @@
 
     .hero-cta-btn {
         width: 100%;
-        justify-content: center;
     }
 
     .hero-trust-metrics {

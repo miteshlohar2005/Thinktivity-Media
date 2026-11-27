@@ -34,11 +34,11 @@ function Hero() {
                     <div className="hero-editorial-cta-group">
                         <Link to="/for-brands" className="hero-cta-btn primary-brand-btn">
                             <span>I'm a Brand</span>
-                            <ArrowUpRight size={18} />
+                            <ArrowUpRight size={18} className="cta-arrow-icon" />
                         </Link>
                         <Link to="/for-influencers" className="hero-cta-btn secondary-creator-btn">
                             <span>I'm a Creator</span>
-                            <ArrowUpRight size={18} />
+                            <ArrowUpRight size={18} className="cta-arrow-icon" />
                         </Link>
                     </div>
 
@@ -60,16 +60,19 @@ function Hero() {
                     </div>
                 </div>
 
-                {/* Right Column: Editorial Visual Composition with Authentic Photography */}
+                {/* Right Column: Editorial Visual Composition with Creator Recording Review */}
                 <div className="hero-col-right">
                     <div className="composition-wrap">
                         {/* Main Editorial Photo Frame */}
                         <div className="hero-photo-frame">
                             <img
-                                src="/images/hero-creator.jpg"
-                                alt="Content creator recording social media content for brand campaigns"
+                                src="/images/hero-creator-review.jpg"
+                                alt="Beauty and lifestyle creator demonstrating and recording a product review with camera setup"
                                 className="hero-main-img"
                                 loading="eager"
+                                fetchPriority="high"
+                                width="440"
+                                height="480"
                             />
                             <div className="hero-img-gradient-overlay"></div>
                             
@@ -83,7 +86,7 @@ function Hero() {
                             </div>
                         </div>
 
-                        {/* Floating Card 1: Top Right - Product Promotions */}
+                        {/* Floating Card 1: Top Right - Product Promotions (Positioned cleanly outside image text) */}
                         <div className="comp-card floating-card top-float">
                             <div className="card-icon-round">
                                 <Megaphone size={16} color="#153F30" />
@@ -94,7 +97,7 @@ function Hero() {
                             </div>
                         </div>
 
-                        {/* Floating Card 2: Bottom Left - Creator Collaborations */}
+                        {/* Floating Card 2: Positioned cleanly beneath the frame header, never overlapping the bottom caption */}
                         <div className="comp-card floating-card bottom-float">
                             <div className="card-icon-round">
                                 <Video size={16} color="#153F30" />

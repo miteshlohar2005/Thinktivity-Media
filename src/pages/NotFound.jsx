@@ -1,9 +1,16 @@
 import { Link } from 'react-router-dom'
+import SEO from '../components/SEO'
 import './Pages.css'
 
 export default function NotFound() {
   return (
     <div className="page-container not-found-page">
+      <SEO
+        title="Page Not Found | Thinktivity Media"
+        description="The page you are looking for does not exist. Return to Thinktivity Media."
+        canonicalPath="/404"
+        noindex={true}
+      />
       <div className="container">
         <div className="not-found-content">
           <span className="not-found-badge mono">404 ERROR</span>
