@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Footer.css'
 
 function Footer() {
@@ -29,6 +30,16 @@ function Footer() {
         setTimeout(() => setCopied(false), 2000);
     }
 
+    const navigationLinks = [
+        { label: 'Home', path: '/' },
+        { label: 'About Us', path: '/about' },
+        { label: 'Services', path: '/services' },
+        { label: 'For Brands', path: '/for-brands' },
+        { label: 'For Influencers', path: '/for-influencers' },
+        { label: 'Our Work / Campaigns', path: '/campaigns' },
+        { label: 'Contact Us', path: '/contact' }
+    ]
+
     return (
         <footer className="footer" ref={footerRef}>
             <div className="container footer-container reveal">
@@ -40,14 +51,14 @@ function Footer() {
                             <span className="footer-brand-title">Thinktivity Media</span>
                             <span className="footer-tagline">Strategy • Creativity • Impact</span>
                         </div>
-                        <p className="footer-creator">© 2026 Thinktivity Media. All rights reserved.</p>
+                        <p className="footer-desc">
+                            Premier influencer marketing agency empowering brands and creators with data-driven strategy and impactful storytelling.
+                        </p>
                         <div className="footer-actions">
-
                             <button onClick={handleCopyEmail} className="footer-btn footer-btn-outline" aria-label="Copy email address">
                                 <i className={copied ? "ri-check-line" : "ri-mail-line"}></i> {copied ? "Email Copied!" : "thinktivitymedia01@gmail.com"}
                             </button>
                             <div className="footer-socials">
-
                                 <a href="https://www.instagram.com/thinktivity.media/" target="_blank" rel="noopener noreferrer" className="social-circle" aria-label="Thinktivity Media Instagram">
                                     <i className="ri-instagram-line"></i>
                                 </a>
@@ -58,24 +69,31 @@ function Footer() {
                         </div>
                     </div>
 
+                    <div className="footer-top-right">
+                        <span className="footer-nav-heading mono">Navigation</span>
+                        <ul className="footer-nav-list">
+                            {navigationLinks.map(link => (
+                                <li key={link.path}>
+                                    <Link to={link.path} className="footer-nav-link">
+                                        {link.label}
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
 
                 <div className="footer-divider"></div>
 
                 {/* Bottom Section */}
                 <div className="footer-bottom">
+                    <p className="footer-copyright">© 2026 Thinktivity Media. All rights reserved.</p>
                     <div className="footer-badges">
                         <span className="footer-badge">
-                            <span className="badge-label mono">BUILT WITH</span> <i className="ri-reactjs-line" style={{color: '#61dafb', fontSize: '14px'}}></i> React.js
+                            <span className="badge-label mono">AGENCY</span> Influencer Marketing
                         </span>
                         <span className="footer-badge">
-                            <span className="badge-label mono">STYLED WITH</span> 
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z" fill="#38bdf8"/>
-                            </svg> Tailwind CSS
-                        </span>
-                        <span className="footer-badge">
-                            <span className="badge-label mono">DEPLOYED ON</span> <i className="ri-triangle-fill" style={{color: '#fff', fontSize: '12px'}}></i> Vercel
+                            <span className="badge-label mono">TAGLINE</span> Strategy • Creativity • Impact
                         </span>
                     </div>
                 </div>

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './CTA.css';
-import Button from '../Button/Button';
-import CalBookingButton from '../CalBookingButton/CalBookingButton';
 
 function CTA() {
     const ctaRef = useRef(null);
@@ -29,18 +28,15 @@ function CTA() {
                 <div className="thin-cta-left">
                     <span className="thin-cta-status">
                         <span className="pulse-dot"></span>
-                        Available for work
+                        Available for collaborations
                     </span>
-                    <span className="thin-cta-text mono">Let's craft something exceptional</span>
+                    <span className="thin-cta-text mono">Let's craft impactful creator campaigns</span>
                 </div>
                 
                 <div className="thin-cta-buttons">
-                    <Button href="mailto:aryanjohnsharma@gmail.com" variant="ghost" className="thin-cta-btn secondary" magnetic>
-                        Start Project
-                    </Button>
-                    <CalBookingButton variant="primary" className="thin-cta-btn primary" showFreeBadge={true}>
-                        Book Call
-                    </CalBookingButton>
+                    <Link to="/contact" className="btn btn-primary thin-cta-btn primary">
+                        Connect With Us <i className="ri-arrow-right-line"></i>
+                    </Link>
                 </div>
             </div>
         </section>

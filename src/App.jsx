@@ -1,37 +1,49 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Header from './components/Header/Header'
-import Hero from './components/Hero/Hero'
-import Narrative from './components/Narrative/Narrative'
-import Work from './components/Work/Work'
-import Capabilities from './components/Capabilities/Capabilities'
-import Testimonial from './components/Testimonial/Testimonial'
-import CTA from './components/CTA/CTA'
 import Footer from './components/Footer/Footer'
-import CalBookingButton from './components/CalBookingButton/CalBookingButton'
+import ScrollToTop from './components/ScrollToTop'
+
+// Pages
+import Home from './pages/Home'
+import About from './pages/About'
+import Services from './pages/Services'
+import ForBrands from './pages/ForBrands'
+import ForInfluencers from './pages/ForInfluencers'
+import Campaigns from './pages/Campaigns'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
+
 import './App.css'
 
 function App() {
   return (
-    <div className="app-container">
-      {/* Background - Clean Warm Cream with subtle ambient brand accents */}
-      <div className="brand-background-glow" aria-hidden="true" />
+    <BrowserRouter>
+      <ScrollToTop />
+      <div className="app-container">
+        {/* Ambient Brand Accent Glow over Warm Cream */}
+        <div className="brand-background-glow" aria-hidden="true" />
 
-      {/* Content layer */}
-      <div className="content-layer">
+        {/* Persistent Shared Header */}
         <Header />
-        <main>
-          <Hero />
-          <Narrative />
-          <Work />
-          <Capabilities />
-          <Testimonial />
-          <CTA />
+
+        {/* Routed Main Content */}
+        <main className="content-layer">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/for-brands" element={<ForBrands />} />
+            <Route path="/for-influencers" element={<ForInfluencers />} />
+            <Route path="/campaigns" element={<Campaigns />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
         </main>
+
+        {/* Persistent Shared Footer */}
         <Footer />
       </div>
-      <CalBookingButton floating showFreeBadge>
-        Book Free Call
-      </CalBookingButton>
-    </div>
+    </BrowserRouter>
   )
 }
 

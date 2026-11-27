@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
+import { NavLink, Link } from 'react-router-dom'
 import './Header.css'
 import GlassSurface from '../GlassSurface'
-import Button from '../Button/Button'
 
 function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -31,15 +31,24 @@ function Header() {
         setIsMenuOpen(false)
     }
 
+    const navItems = [
+        { label: 'Home', path: '/' },
+        { label: 'About Us', path: '/about' },
+        { label: 'Services', path: '/services' },
+        { label: 'For Brands', path: '/for-brands' },
+        { label: 'For Influencers', path: '/for-influencers' },
+        { label: 'Our Work', path: '/campaigns' }
+    ]
+
     return (
         <>
             <GlassSurface
                 className="header"
-                width="min(1200px, 92%)"
+                width="min(1240px, 94%)"
                 height="auto"
                 borderRadius={40}
                 borderWidth={0}
-                opacity={0.88}
+                opacity={0.92}
                 blur={14}
                 displace={0}
                 distortionScale={0}
@@ -49,41 +58,45 @@ function Header() {
                 mixBlendMode="normal"
                 style={{
                     position: 'fixed',
-                    top: '20px',
+                    top: '16px',
                     left: '50%',
                     transform: 'translateX(-50%)',
                     zIndex: 100
                 }}
             >
                 <div className="container">
-                    <nav className="nav">
-                        <a href="#" className="logo-link" aria-label="Thinktivity Media">
+                    <nav className="nav" aria-label="Main Navigation">
+                        <Link to="/" className="logo-link" aria-label="Thinktivity Media Home" onClick={handleNavClick}>
                             <span className="logo-wordmark">
                                 THINKTIVITY <span className="logo-wordmark-sub">MEDIA</span>
                             </span>
-                        </a>
+                        </Link>
 
                         <div className="nav-center">
                             <ul className="nav-links">
-                                <li><a href="#work" className="nav-link">Work</a></li>
-                                <li><a href="#process" className="nav-link">Process</a></li>
-                                <li><a href="#capabilities" className="nav-link">Capabilities</a></li>
+                                {navItems.map((item) => (
+                                    <li key={item.path}>
+                                        <NavLink
+                                            to={item.path}
+                                            className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
+                                            end={item.path === '/'}
+                                        >
+                                            {item.label}
+                                        </NavLink>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
 
                         <div className="nav-right">
-                            <span className="nav-status">
-                                <span className="status-dot"></span>
-                                <span className="mono">Available</span>
-                            </span>
-                            <Button href="https://forms.gle/fVeCoSrFoSi55Mww9" target="_blank" rel="noopener noreferrer" variant="primary">
-                                Start Project
-                            </Button>
+                            <Link to="/contact" className="nav-cta-btn" onClick={handleNavClick}>
+                                Contact Us <i className="ri-arrow-right-up-line"></i>
+                            </Link>
                         </div>
 
                         <button
                             className={`mobile-menu-btn ${isMenuOpen ? 'active' : ''}`}
-                            aria-label="Menu"
+                            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
                             aria-expanded={isMenuOpen}
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                         >
@@ -98,46 +111,42 @@ function Header() {
             <div
                 className={`mobile-menu-overlay ${isMenuOpen ? 'active' : ''}`}
                 onClick={() => setIsMenuOpen(false)}
+                aria-hidden="true"
             />
 
             {/* Mobile Menu Panel */}
-            <div className={`mobile-menu ${isMenuOpen ? 'active' : ''}`}>
-                <nav className="mobile-nav">
+            <div className={`mobile-menu ${isMenuOpen ? 'active' : ''}`} aria-hidden={!isMenuOpen}>
+                <nav className="mobile-nav" aria-label="Mobile Navigation">
                     <ul className="mobile-nav-links">
+                        {navItems.map((item, index) => (
+                            <li key={item.path}>
+                                <NavLink
+                                    to={item.path}
+                                    className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
+                                    end={item.path === '/'}
+                                    onClick={handleNavClick}
+                                >
+                                    <span className="mobile-nav-number">0{index + 1}</span>
+                                    {item.label}
+                                </NavLink>
+                            </li>
+                        ))}
                         <li>
-                            <a href="#work" className="mobile-nav-link" onClick={handleNavClick}>
-                                <span className="mobile-nav-number">01</span>
-                                Work
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#process" className="mobile-nav-link" onClick={handleNavClick}>
-                                <span className="mobile-nav-number">02</span>
-                                Process
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#capabilities" className="mobile-nav-link" onClick={handleNavClick}>
-                                <span className="mobile-nav-number">03</span>
-                                Capabilities
-                            </a>
+                            <NavLink
+                                to="/contact"
+                                className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}
+                                onClick={handleNavClick}
+                            >
+                                <span className="mobile-nav-number">07</span>
+                                Contact Us
+                            </NavLink>
                         </li>
                     </ul>
 
                     <div className="mobile-menu-footer">
-                        <div className="mobile-status">
-                            <span className="status-dot"></span>
-                            <span className="mono">Available for projects</span>
-                        </div>
-                        <Button
-                            href="https://forms.gle/fVeCoSrFoSi55Mww9"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            variant="primary"
-                            onClick={handleNavClick}
-                        >
-                            Start Project
-                        </Button>
+                        <Link to="/contact" className="btn btn-primary" onClick={handleNavClick}>
+                            Contact Us <i className="ri-arrow-right-line"></i>
+                        </Link>
                     </div>
                 </nav>
             </div>

@@ -1,0 +1,731 @@
+/* =========================================
+   HOMEPAGE SECTIONS - Thinktivity Media
+   ========================================= */
+
+/* 1. Agency Intro Section with Photography */
+.agency-intro-section {
+    padding: 3.5rem 0 4rem;
+    position: relative;
+    z-index: 1;
+}
+
+.intro-card-inner {
+    background: rgba(255, 248, 238, 0.95);
+    border: 1px solid rgba(21, 63, 48, 0.12);
+    border-radius: 10px;
+    padding: 3.5rem;
+    box-shadow: 0 16px 40px rgba(21, 63, 48, 0.05);
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.intro-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--color-accent-dark-pink, #B63757);
+    margin-bottom: 1.25rem;
+}
+
+.badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent-pink, #E86D85);
+}
+
+.intro-heading {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2rem, 3.4vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: 0.01em;
+    word-spacing: 0.06em;
+    color: var(--color-primary-dark-green, #153F30);
+    margin-bottom: 1.25rem;
+}
+
+.text-highlight {
+    color: var(--color-accent-dark-pink, #B63757);
+}
+
+.intro-desc {
+    font-size: clamp(1rem, 1.3vw, 1.12rem);
+    line-height: 1.7;
+    letter-spacing: 0.005em;
+    color: var(--text-secondary, #3D6153);
+    margin-bottom: 2rem;
+}
+
+.intro-footer-action {
+    display: flex;
+}
+
+.intro-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary-dark-green, #153F30);
+    text-decoration: none;
+    transition: color 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+}
+
+.intro-link:hover {
+    color: var(--color-accent-dark-pink, #B63757);
+    transform: translateX(4px);
+}
+
+.intro-image-frame {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 320px;
+    box-shadow: 0 12px 30px rgba(21, 63, 48, 0.08);
+    border: 1px solid rgba(21, 63, 48, 0.12);
+    background: #FFF8EE;
+}
+
+.intro-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.intro-image-frame:hover .intro-photo {
+    transform: scale(1.03);
+}
+
+.intro-photo-badge {
+    position: absolute;
+    bottom: 0.85rem;
+    left: 0.85rem;
+    right: 0.85rem;
+    background: rgba(11, 41, 30, 0.88);
+    backdrop-filter: blur(8px);
+    color: #FFF8EE;
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    padding: 0.45rem 0.75rem;
+    border-radius: 4px;
+    text-align: center;
+}
+
+/* Common Section Header Centered */
+.section-head-centered {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 3.5rem;
+}
+
+.head-pill {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--color-accent-dark-pink, #B63757);
+    padding: 0.3rem 0.8rem;
+    background: rgba(232, 109, 133, 0.1);
+    border-radius: 999px;
+    margin-bottom: 1rem;
+}
+
+.section-main-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2.2rem, 3.8vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    word-spacing: 0.06em;
+    color: var(--color-primary-dark-green, #153F30);
+    margin-bottom: 1rem;
+}
+
+.section-sub-desc {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    letter-spacing: 0.005em;
+    color: var(--text-secondary, #3D6153);
+}
+
+/* 2. Homepage Services Section */
+.home-services-section {
+    padding: 4.5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.services-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.75rem;
+    margin-bottom: 3.5rem;
+}
+
+.home-service-card {
+    background: rgba(255, 248, 238, 0.95);
+    border: 1px solid rgba(21, 63, 48, 0.12);
+    border-radius: 8px;
+    padding: 2.25rem 2rem;
+    box-shadow: 0 10px 30px rgba(21, 63, 48, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.home-service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(21, 63, 48, 0.08);
+    border-color: var(--color-accent-pink, #E86D85);
+}
+
+.card-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.service-index {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-accent-dark-pink, #B63757);
+    letter-spacing: 0.1em;
+}
+
+.service-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    background: rgba(21, 63, 48, 0.06);
+    border: 1px solid rgba(21, 63, 48, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-name {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-primary-dark-green, #153F30);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+.service-summary {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--text-secondary, #3D6153);
+}
+
+.services-action-row {
+    display: flex;
+    justify-content: center;
+}
+
+/* 3. Duo Section: For Brands & For Influencers with Visual Media */
+.brands-influencers-section {
+    padding: 4.5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.duo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+}
+
+.duo-card {
+    border-radius: 10px;
+    padding: 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    box-shadow: 0 16px 45px rgba(21, 63, 48, 0.06);
+    overflow: hidden;
+}
+
+.for-brands-card {
+    background: #0B291E;
+    color: #FFF8EE;
+    border: 1px solid rgba(248, 240, 226, 0.1);
+}
+
+.for-creators-card {
+    background: rgba(255, 248, 238, 0.95);
+    color: var(--color-primary-dark-green, #153F30);
+    border: 1px solid rgba(21, 63, 48, 0.14);
+}
+
+.duo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--color-accent-pink, #E86D85);
+    margin-bottom: 1.25rem;
+}
+
+.duo-badge.accent {
+    color: var(--color-accent-dark-pink, #B63757);
+}
+
+.duo-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(1.5rem, 2.3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    margin-bottom: 1rem;
+}
+
+.for-brands-card .duo-title {
+    color: #FFF8EE;
+}
+
+.for-creators-card .duo-title {
+    color: var(--color-primary-dark-green, #153F30);
+}
+
+.duo-desc {
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
+}
+
+.for-brands-card .duo-desc {
+    color: #D4E2DC;
+}
+
+.for-creators-card .duo-desc {
+    color: var(--text-secondary, #3D6153);
+}
+
+.duo-feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: 2.25rem;
+}
+
+.duo-feature-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.for-brands-card .duo-feature-list li {
+    color: #E2ECE8;
+}
+
+.for-creators-card .duo-feature-list li {
+    color: var(--text-secondary, #3D6153);
+}
+
+.btn-brand-contrast {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.65rem;
+    background: #FFF8EE;
+    color: #0B291E;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 3px;
+    align-self: flex-start;
+    transition: all 0.3s var(--ease-out);
+}
+
+.btn-brand-contrast:hover {
+    background: var(--color-accent-pink, #E86D85);
+    color: #FFF8EE;
+    transform: translateY(-2px);
+}
+
+.duo-card-visual {
+    margin-top: 2rem;
+    height: 160px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid rgba(21, 63, 48, 0.1);
+}
+
+.duo-visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 4. Campaign Concepts Section with Thumbnails */
+.concepts-section {
+    padding: 4.5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.concepts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 3.5rem;
+}
+
+.concept-card {
+    background: rgba(255, 248, 238, 0.95);
+    border: 1px solid rgba(21, 63, 48, 0.12);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(21, 63, 48, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s var(--ease-out);
+}
+
+.concept-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--color-accent-pink, #E86D85);
+    box-shadow: 0 18px 40px rgba(21, 63, 48, 0.08);
+}
+
+.concept-thumb-frame {
+    position: relative;
+    height: 200px;
+    width: 100%;
+    overflow: hidden;
+    background: #FFF8EE;
+}
+
+.concept-thumb-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s var(--ease-out);
+}
+
+.concept-card:hover .concept-thumb-img {
+    transform: scale(1.04);
+}
+
+.concept-thumb-frame .concept-tag {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #FFF8EE;
+    padding: 0.25rem 0.65rem;
+    background: rgba(11, 41, 30, 0.85);
+    backdrop-filter: blur(6px);
+    border-radius: 2px;
+}
+
+.concept-body {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.concept-badge-row {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.concept-index {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--color-accent-dark-pink, #B63757);
+}
+
+.concept-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-primary-dark-green, #153F30);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+.concept-desc {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--text-secondary, #3D6153);
+    margin-bottom: 1.5rem;
+    margin-top: auto;
+}
+
+.concept-footer-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--text-muted, #6B887C);
+    border-top: 1px solid rgba(21, 63, 48, 0.08);
+    padding-top: 0.85rem;
+}
+
+.concepts-action-row {
+    display: flex;
+    justify-content: center;
+}
+
+/* 5. Process Section */
+.process-section {
+    padding: 4.5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+}
+
+.process-card {
+    background: rgba(255, 248, 238, 0.95);
+    border: 1px solid rgba(21, 63, 48, 0.12);
+    border-radius: 8px;
+    padding: 2.25rem 1.75rem;
+    box-shadow: 0 10px 30px rgba(21, 63, 48, 0.04);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s var(--ease-out), border-color 0.3s var(--ease-out);
+}
+
+.process-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent-pink, #E86D85);
+}
+
+.process-num-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+}
+
+.process-number {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--color-accent-dark-pink, #B63757);
+}
+
+.process-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: rgba(21, 63, 48, 0.06);
+    border: 1px solid rgba(21, 63, 48, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.process-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1.18rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--color-primary-dark-green, #153F30);
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+}
+
+.process-desc {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--text-secondary, #3D6153);
+}
+
+/* 6. Final Contact CTA Section (Deep Green Surface) */
+.final-cta-section {
+    padding: 5rem 0;
+    position: relative;
+    z-index: 1;
+}
+
+.final-cta-card {
+    background: #0B291E;
+    border: 1px solid rgba(248, 240, 226, 0.12);
+    border-radius: 10px;
+    padding: 4.5rem 3.5rem;
+    text-align: center;
+    max-width: 980px;
+    margin: 0 auto;
+    box-shadow: 0 20px 50px rgba(11, 41, 30, 0.25);
+}
+
+.final-cta-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--color-accent-pink, #E86D85);
+    margin-bottom: 1.5rem;
+}
+
+.badge-glow-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent-pink, #E86D85);
+    box-shadow: 0 0 8px rgba(232, 109, 133, 0.8);
+}
+
+.final-cta-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    word-spacing: 0.06em;
+    color: #FFF8EE;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+}
+
+.cta-highlight {
+    color: var(--color-accent-pink, #E86D85);
+}
+
+.final-cta-desc {
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    line-height: 1.65;
+    color: #D4E2DC;
+    max-width: 680px;
+    margin: 0 auto 2.75rem;
+}
+
+.final-cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.btn-cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.85rem;
+    background: var(--color-accent-pink, #E86D85);
+    color: #0B291E;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: all 0.3s var(--ease-out);
+}
+
+.btn-cta-primary:hover {
+    background: #FFF8EE;
+    color: #0B291E;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(232, 109, 133, 0.3);
+}
+
+.btn-cta-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.95rem 1.85rem;
+    background: transparent;
+    color: #FFF8EE;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border: 1px solid rgba(248, 240, 226, 0.28);
+    border-radius: 3px;
+    transition: all 0.3s var(--ease-out);
+}
+
+.btn-cta-outline:hover {
+    background: rgba(248, 240, 226, 0.08);
+    border-color: #FFF8EE;
+    transform: translateY(-2px);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .intro-card-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2.5rem 2rem;
+    }
+
+    .duo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .concepts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .intro-card-inner {
+        padding: 2rem 1.25rem;
+    }
+
+    .duo-card {
+        padding: 2rem 1.25rem;
+    }
+
+    .final-cta-card {
+        padding: 3rem 1.5rem;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .final-cta-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-cta-primary, .btn-cta-outline {
+        width: 100%;
+        justify-content: center;
+    }
+}
