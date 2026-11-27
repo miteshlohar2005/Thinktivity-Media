@@ -1,6 +1,8 @@
 .capabilities {
-    padding: 3rem 0 0;
-    background: rgba(15, 15, 20, 0.85);
+    padding: 3.5rem 0 1rem;
+    background: var(--color-surface-light-cream, #FFF8EE);
+    border-top: 1px solid rgba(21, 63, 48, 0.08);
+    border-bottom: 1px solid rgba(21, 63, 48, 0.08);
 }
 
 /* Header row — label + title inline */
@@ -14,17 +16,18 @@
 .capabilities-title {
     font-size: clamp(1.5rem, 3vw, 2.25rem);
     line-height: 1.1;
+    color: var(--color-primary-dark-green, #153F30);
 }
 
 .capabilities-title .accent {
-    color: var(--accent);
+    color: var(--color-accent-dark-pink, #B63757);
 }
 
 /* Compact bento grid — 3 columns, tight */
 .cap-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
+    gap: 0.85rem;
     margin-bottom: 2.5rem;
 }
 
@@ -33,10 +36,12 @@
     display: flex;
     align-items: flex-start;
     gap: 1rem;
-    padding: 1.25rem 1.5rem;
-    background: var(--void);
-    border: 1px solid var(--border);
-    transition: all 0.4s var(--ease-out);
+    padding: 1.35rem 1.5rem;
+    background: var(--color-bg-warm-cream, #F8F0E2);
+    border: 1px solid rgba(21, 63, 48, 0.1);
+    box-shadow: 0 4px 16px rgba(21, 63, 48, 0.03);
+    border-radius: 4px;
+    transition: all 0.35s var(--ease-out);
 }
 
 .cap-card::before {
@@ -46,15 +51,16 @@
     left: 0;
     right: 0;
     height: 2px;
-    background: var(--accent);
+    background: var(--color-accent-pink, #E86D85);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.5s var(--ease-out);
+    transition: transform 0.4s var(--ease-out);
 }
 
 .cap-card:hover {
     transform: translateY(-2px);
-    border-color: var(--border-strong);
+    border-color: rgba(21, 63, 48, 0.22);
+    box-shadow: 0 10px 25px rgba(21, 63, 48, 0.07);
 }
 
 .cap-card:hover::before {
@@ -62,21 +68,22 @@
 }
 
 .cap-icon {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
-    color: var(--accent);
-    background: var(--accent-dim);
+    font-size: 1.2rem;
+    color: var(--color-accent-dark-pink, #B63757);
+    background: rgba(232, 109, 133, 0.12);
+    border-radius: 4px;
     transition: all 0.3s var(--ease-out);
 }
 
 .cap-card:hover .cap-icon {
-    background: var(--accent);
-    color: var(--void);
+    background: var(--color-accent-dark-pink, #B63757);
+    color: #FFF8EE;
 }
 
 .cap-text {
@@ -86,20 +93,21 @@
 }
 
 .cap-title {
-    font-size: 1rem;
+    font-size: 1.05rem;
     margin-bottom: 0;
     line-height: 1.2;
+    color: var(--color-primary-dark-green, #153F30);
 }
 
 .cap-desc {
-    font-size: 0.8rem;
-    color: var(--text-secondary);
+    font-size: 0.82rem;
+    color: var(--text-secondary, #3D6153);
     line-height: 1.5;
 }
 
 /* Tool curved loop customization */
 .capabilities-loop-text {
-    fill: var(--text);
+    fill: var(--color-primary-dark-green, #153F30);
     font-family: 'JetBrains Mono', monospace;
     font-size: 4rem;
     letter-spacing: -0.02em;
@@ -108,7 +116,6 @@
 
 .curved-loop-jacket {
     margin: 1rem 0 0;
-    /* Fade edges */
     mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
 }
@@ -128,7 +135,7 @@
 
 @media (max-width: 768px) {
     .capabilities {
-        padding: 2rem 0;
+        padding: 2.5rem 0 1rem;
     }
 
     .cap-header-row {

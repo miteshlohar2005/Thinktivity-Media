@@ -1,4 +1,3 @@
-/* eslint-disable react/no-unknown-property */
 import { useRef, useEffect, forwardRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { EffectComposer, wrapEffect } from '@react-three/postprocessing';
@@ -23,6 +22,7 @@ uniform float time;
 uniform float waveSpeed;
 uniform float waveFrequency;
 uniform float waveAmplitude;
+uniform vec3 baseColor;
 uniform vec3 waveColor;
 uniform vec2 mousePos;
 uniform int enableMouseInteraction;
@@ -61,7 +61,7 @@ float cnoise(vec2 P) {
   return 2.3 * mix(n_x.x, n_x.y, fade_xy.y);
 }
 
-const int OCTAVES = 4;
+const int OCTAVES = 3;
 float fbm(vec2 p) {
   float value = 0.0;
   float amp = 1.0;
@@ -89,9 +89,10 @@ void main() {
     mouseNDC.x *= resolution.x / resolution.y;
     float dist = length(uv - mouseNDC);
     float effect = 1.0 - smoothstep(0.0, mouseRadius, dist);
-    f -= 0.5 * effect;
+    f -= 0.35 * effect;
   }
-  vec3 col = mix(vec3(0.0), waveColor, f);
+  float waveFactor = clamp((f - 1.5) * 0.18, 0.0, 1.0);
+  vec3 col = mix(baseColor, waveColor, waveFactor);
   gl_FragColor = vec4(col, 1.0);
 }
 `;
@@ -115,11 +116,10 @@ vec3 dither(vec2 uv, vec3 color) {
   vec2 scaledCoord = floor(uv * resolution / pixelSize);
   int x = int(mod(scaledCoord.x, 8.0));
   int y = int(mod(scaledCoord.y, 8.0));
-  float threshold = bayerMatrix8x8[y * 8 + x] - 0.25;
+  float threshold = bayerMatrix8x8[y * 8 + x] - 0.5;
   float step = 1.0 / (colorNum - 1.0);
-  color += threshold * step;
-  float bias = 0.2;
-  color = clamp(color - bias, 0.0, 1.0);
+  color += threshold * step * 0.35;
+  color = clamp(color, 0.0, 1.0);
   return floor(color * (colorNum - 1.0) + 0.5) / (colorNum - 1.0);
 }
 
@@ -135,8 +135,8 @@ void mainImage(in vec4 inputColor, in vec2 uv, out vec4 outputColor) {
 class RetroEffectImpl extends Effect {
   constructor() {
     const uniforms = new Map([
-      ['colorNum', new THREE.Uniform(4.0)],
-      ['pixelSize', new THREE.Uniform(2.0)]
+      ['colorNum', new THREE.Uniform(6.0)],
+      ['pixelSize', new THREE.Uniform(2.5)]
     ]);
     super('RetroEffect', ditherFragmentShader, { uniforms });
     this.uniforms = uniforms;
@@ -167,6 +167,7 @@ function DitheredWaves({
   waveSpeed,
   waveFrequency,
   waveAmplitude,
+  baseColor,
   waveColor,
   colorNum,
   pixelSize,
@@ -175,52 +176,69 @@ function DitheredWaves({
   mouseRadius
 }) {
   const mesh = useRef(null);
+  const materialRef = useRef(null);
   const mouseRef = useRef(new THREE.Vector2());
   const { viewport, size, gl } = useThree();
 
-  const waveUniformsRef = useRef({
-    time: new THREE.Uniform(0),
-    resolution: new THREE.Uniform(new THREE.Vector2(0, 0)),
-    waveSpeed: new THREE.Uniform(waveSpeed),
-    waveFrequency: new THREE.Uniform(waveFrequency),
-    waveAmplitude: new THREE.Uniform(waveAmplitude),
-    waveColor: new THREE.Uniform(new THREE.Color(...waveColor)),
-    mousePos: new THREE.Uniform(new THREE.Vector2(0, 0)),
-    enableMouseInteraction: new THREE.Uniform(enableMouseInteraction ? 1 : 0),
-    mouseRadius: new THREE.Uniform(mouseRadius)
-  });
+  useEffect(() => {
+    if (!materialRef.current) return;
+    const mat = materialRef.current;
+    if (!mat.uniforms || Object.keys(mat.uniforms).length === 0) {
+      mat.uniforms = {
+        time: new THREE.Uniform(0),
+        resolution: new THREE.Uniform(new THREE.Vector2(0, 0)),
+        waveSpeed: new THREE.Uniform(waveSpeed),
+        waveFrequency: new THREE.Uniform(waveFrequency),
+        waveAmplitude: new THREE.Uniform(waveAmplitude),
+        baseColor: new THREE.Uniform(new THREE.Color(...baseColor)),
+        waveColor: new THREE.Uniform(new THREE.Color(...waveColor)),
+        mousePos: new THREE.Uniform(new THREE.Vector2(0, 0)),
+        enableMouseInteraction: new THREE.Uniform(enableMouseInteraction ? 1 : 0),
+        mouseRadius: new THREE.Uniform(mouseRadius)
+      };
+    }
+  }, [baseColor, enableMouseInteraction, mouseRadius, waveAmplitude, waveColor, waveFrequency, waveSpeed]);
 
   useEffect(() => {
+    if (!materialRef.current?.uniforms?.resolution) return;
     const dpr = gl.getPixelRatio();
-    const w = Math.floor(size.width * dpr),
-      h = Math.floor(size.height * dpr);
-    const res = waveUniformsRef.current.resolution.value;
+    const w = Math.floor(size.width * dpr);
+    const h = Math.floor(size.height * dpr);
+    const res = materialRef.current.uniforms.resolution.value;
     if (res.x !== w || res.y !== h) {
       res.set(w, h);
     }
   }, [size, gl]);
 
-  const prevColor = useRef([...waveColor]);
-  useFrame(({ clock }) => {
-    const u = waveUniformsRef.current;
+  const prevBaseColor = useRef([...baseColor]);
+  const prevWaveColor = useRef([...waveColor]);
 
-    if (!disableAnimation) {
+  useFrame(({ clock }) => {
+    if (!materialRef.current?.uniforms) return;
+    const u = materialRef.current.uniforms;
+
+    if (!disableAnimation && u.time) {
       u.time.value = clock.getElapsedTime();
     }
 
-    if (u.waveSpeed.value !== waveSpeed) u.waveSpeed.value = waveSpeed;
-    if (u.waveFrequency.value !== waveFrequency) u.waveFrequency.value = waveFrequency;
-    if (u.waveAmplitude.value !== waveAmplitude) u.waveAmplitude.value = waveAmplitude;
+    if (u.waveSpeed && u.waveSpeed.value !== waveSpeed) u.waveSpeed.value = waveSpeed;
+    if (u.waveFrequency && u.waveFrequency.value !== waveFrequency) u.waveFrequency.value = waveFrequency;
+    if (u.waveAmplitude && u.waveAmplitude.value !== waveAmplitude) u.waveAmplitude.value = waveAmplitude;
 
-    if (!prevColor.current.every((v, i) => v === waveColor[i])) {
-      u.waveColor.value.set(...waveColor);
-      prevColor.current = [...waveColor];
+    if (u.baseColor && !prevBaseColor.current.every((v, i) => v === baseColor[i])) {
+      u.baseColor.value.set(...baseColor);
+      prevBaseColor.current = [...baseColor];
     }
 
-    u.enableMouseInteraction.value = enableMouseInteraction ? 1 : 0;
-    u.mouseRadius.value = mouseRadius;
+    if (u.waveColor && !prevWaveColor.current.every((v, i) => v === waveColor[i])) {
+      u.waveColor.value.set(...waveColor);
+      prevWaveColor.current = [...waveColor];
+    }
 
-    if (enableMouseInteraction) {
+    if (u.enableMouseInteraction) u.enableMouseInteraction.value = enableMouseInteraction ? 1 : 0;
+    if (u.mouseRadius) u.mouseRadius.value = mouseRadius;
+
+    if (enableMouseInteraction && u.mousePos) {
       u.mousePos.value.copy(mouseRef.current);
     }
   });
@@ -237,9 +255,9 @@ function DitheredWaves({
       <mesh ref={mesh} scale={[viewport.width, viewport.height, 1]}>
         <planeGeometry args={[1, 1]} />
         <shaderMaterial
+          ref={materialRef}
           vertexShader={waveVertexShader}
-          fragmentShader={waveFragmentShader}
-          uniforms={waveUniformsRef.current} />
+          fragmentShader={waveFragmentShader} />
       </mesh>
       <EffectComposer>
         <RetroEffect colorNum={colorNum} pixelSize={pixelSize} />
@@ -258,14 +276,15 @@ function DitheredWaves({
 
 export default function Dither({
   waveSpeed = 0.05,
-  waveFrequency = 3,
-  waveAmplitude = 0.3,
-  waveColor = [0.5, 0.5, 0.5],
-  colorNum = 4,
-  pixelSize = 2,
+  waveFrequency = 2.0,
+  waveAmplitude = 0.2,
+  baseColor = [0.973, 0.941, 0.886],
+  waveColor = [0.082, 0.247, 0.188],
+  colorNum = 6,
+  pixelSize = 2.5,
   disableAnimation = false,
   enableMouseInteraction = true,
-  mouseRadius = 1
+  mouseRadius = 0.25
 }) {
   return (
     <Canvas
@@ -277,6 +296,7 @@ export default function Dither({
         waveSpeed={waveSpeed}
         waveFrequency={waveFrequency}
         waveAmplitude={waveAmplitude}
+        baseColor={baseColor}
         waveColor={waveColor}
         colorNum={colorNum}
         pixelSize={pixelSize}

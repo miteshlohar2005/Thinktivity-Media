@@ -1,12 +1,12 @@
 .header {
     /* Position handled by style prop in JSX */
     /* Glass effect handled by GlassSurface component */
-    padding: 1rem 0;
+    padding: 0.85rem 0;
 }
 
 @media (max-width: 768px) {
     .header {
-        padding: 0.75rem 0;
+        padding: 0.65rem 0;
     }
 }
 
@@ -27,9 +27,9 @@
 .logo-wordmark {
     font-family: 'Clash Display', sans-serif;
     font-weight: 700;
-    font-size: 1.35rem;
+    font-size: 1.3rem;
     letter-spacing: -0.02em;
-    color: var(--text);
+    color: var(--color-primary-dark-green, #153F30);
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
@@ -37,7 +37,11 @@
     line-height: 1;
     opacity: 0;
     animation: fadeSlideUp 0.6s 0.2s var(--ease-out) forwards;
-    transition: opacity 0.3s var(--ease-out);
+    transition: color 0.3s var(--ease-out);
+}
+
+.logo-wordmark:hover {
+    color: var(--color-accent-dark-pink, #B63757);
 }
 
 .logo-wordmark-sub {
@@ -45,10 +49,11 @@
     font-size: 0.62rem;
     font-weight: 600;
     letter-spacing: 0.16em;
-    color: var(--accent);
+    color: var(--color-accent-dark-pink, #B63757);
     padding: 0.15rem 0.4rem;
-    border: 1px solid var(--border-strong);
-    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(21, 63, 48, 0.16);
+    background: rgba(21, 63, 48, 0.05);
+    border-radius: 2px;
 }
 
 .logo {
@@ -66,7 +71,7 @@
 
 .nav-links {
     display: flex;
-    gap: 3rem;
+    gap: 2.75rem;
     list-style: none;
     opacity: 0;
     animation: fadeSlideUp 0.6s 0.3s var(--ease-out) forwards;
@@ -74,14 +79,14 @@
 
 .nav-link {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-size: 0.78rem;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.12em;
-    color: var(--text-secondary);
+    color: var(--text-secondary, #3D6153);
     transition: color 0.3s var(--ease-out);
     position: relative;
-    padding: 0.5rem 0;
+    padding: 0.45rem 0;
 }
 
 .nav-link::before {
@@ -90,13 +95,14 @@
     bottom: 0;
     left: 0;
     width: 0;
-    height: 1px;
-    background: var(--accent);
-    transition: width 0.4s var(--ease-out);
+    height: 2px;
+    background: var(--color-accent-pink, #E86D85);
+    transition: width 0.35s var(--ease-out);
+    border-radius: 1px;
 }
 
 .nav-link:hover {
-    color: var(--text);
+    color: var(--color-primary-dark-green, #153F30);
 }
 
 .nav-link:hover::before {
@@ -106,7 +112,7 @@
 .nav-right {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.75rem;
     opacity: 0;
     animation: fadeSlideUp 0.6s 0.4s var(--ease-out) forwards;
 }
@@ -115,19 +121,20 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 500;
+    font-size: 0.72rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-secondary);
+    letter-spacing: 0.12em;
+    color: var(--text-secondary, #3D6153);
 }
 
 .status-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
+    width: 7px;
+    height: 7px;
+    background: var(--color-accent-pink, #E86D85);
     border-radius: 50%;
     animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 6px rgba(232, 109, 133, 0.4);
 }
 
 .mobile-menu-btn {
@@ -144,9 +151,10 @@
 .mobile-menu-btn span {
     width: 24px;
     height: 2px;
-    background: var(--text);
+    background: var(--color-primary-dark-green, #153F30);
     transition: all 0.3s var(--ease-out);
     transform-origin: center;
+    border-radius: 1px;
 }
 
 /* Hamburger to X animation */
@@ -162,7 +170,7 @@
 .mobile-menu-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.7);
+    background: rgba(11, 41, 30, 0.4);
     backdrop-filter: blur(4px);
     -webkit-backdrop-filter: blur(4px);
     opacity: 0;
@@ -183,8 +191,9 @@
     right: 0;
     width: min(320px, 85vw);
     height: 100dvh;
-    background: linear-gradient(180deg, rgba(20, 20, 25, 0.98) 0%, rgba(10, 10, 15, 0.98) 100%);
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    background: linear-gradient(180deg, #FFF8EE 0%, #F8F0E2 100%);
+    border-left: 1px solid rgba(21, 63, 48, 0.12);
+    box-shadow: -12px 0 40px rgba(21, 63, 48, 0.1);
     transform: translateX(100%);
     transition: transform 0.4s var(--ease-out);
     z-index: 99;
@@ -216,11 +225,12 @@
     align-items: center;
     gap: 1rem;
     padding: 1rem 0;
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--text);
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1.45rem;
+    font-weight: 600;
+    color: var(--color-primary-dark-green, #153F30);
     text-decoration: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(21, 63, 48, 0.08);
     transition: all 0.3s var(--ease-out);
     opacity: 0;
     transform: translateX(20px);
@@ -231,28 +241,20 @@
     transform: translateX(0);
 }
 
-.mobile-menu.active .mobile-nav-links li:nth-child(1) .mobile-nav-link {
-    transition-delay: 0.1s;
-}
-
-.mobile-menu.active .mobile-nav-links li:nth-child(2) .mobile-nav-link {
-    transition-delay: 0.15s;
-}
-
-.mobile-menu.active .mobile-nav-links li:nth-child(3) .mobile-nav-link {
-    transition-delay: 0.2s;
-}
+.mobile-menu.active .mobile-nav-links li:nth-child(1) .mobile-nav-link { transition-delay: 0.1s; }
+.mobile-menu.active .mobile-nav-links li:nth-child(2) .mobile-nav-link { transition-delay: 0.15s; }
+.mobile-menu.active .mobile-nav-links li:nth-child(3) .mobile-nav-link { transition-delay: 0.2s; }
 
 .mobile-nav-link:hover {
-    color: var(--accent);
+    color: var(--color-accent-dark-pink, #B63757);
     padding-left: 0.5rem;
 }
 
 .mobile-nav-number {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--accent);
-    opacity: 0.7;
+    font-size: 0.72rem;
+    color: var(--color-accent-pink, #E86D85);
+    font-weight: 600;
 }
 
 .mobile-menu-footer {
@@ -260,7 +262,7 @@
     flex-direction: column;
     gap: 1.5rem;
     padding-top: 2rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(21, 63, 48, 0.1);
     opacity: 0;
     transform: translateY(10px);
     transition: all 0.3s var(--ease-out) 0.25s;
@@ -276,10 +278,10 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--text-secondary);
+    color: var(--text-secondary, #3D6153);
 }
 
 .mobile-menu-footer .btn {

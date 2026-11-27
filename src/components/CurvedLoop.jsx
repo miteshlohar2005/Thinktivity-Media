@@ -19,6 +19,7 @@ const CurvedLoop = ({
     const pathRef = useRef(null);
     const [spacing, setSpacing] = useState(0);
     const [offset, setOffset] = useState(0);
+    const [isDragging, setIsDragging] = useState(false);
     const uid = useId();
     const pathId = `curve-${uid}`;
     const pathD = `M-100,${80 + curveAmount * 0.25} Q500,${80 + curveAmount} 1540,${80 + curveAmount * 0.25}`;
@@ -37,17 +38,15 @@ const CurvedLoop = ({
     const ready = spacing > 0;
 
     useEffect(() => {
-        if (measureRef.current) setSpacing(measureRef.current.getComputedTextLength());
-    }, [text, className]);
-
-    useEffect(() => {
-        if (!spacing) return;
-        if (textPathRef.current) {
-            const initial = -spacing;
-            textPathRef.current.setAttribute('startOffset', initial + 'px');
-            setOffset(initial);
+        if (measureRef.current) {
+            const measured = measureRef.current.getComputedTextLength();
+            setSpacing(measured);
+            setOffset(-measured);
+            if (textPathRef.current) {
+                textPathRef.current.setAttribute('startOffset', -measured + 'px');
+            }
         }
-    }, [spacing]);
+    }, [text, className]);
 
     useEffect(() => {
         if (!spacing || !ready) return;
@@ -74,6 +73,7 @@ const CurvedLoop = ({
     const onPointerDown = e => {
         if (!interactive) return;
         dragRef.current = true;
+        setIsDragging(true);
         lastXRef.current = e.clientX;
         velRef.current = 0;
         e.target.setPointerCapture(e.pointerId);
@@ -99,10 +99,11 @@ const CurvedLoop = ({
     const endDrag = () => {
         if (!interactive) return;
         dragRef.current = false;
+        setIsDragging(false);
         dirRef.current = velRef.current > 0 ? 'right' : 'left';
     };
 
-    const cursorStyle = interactive ? (dragRef.current ? 'grabbing' : 'grab') : 'auto';
+    const cursorStyle = interactive ? (isDragging ? 'grabbing' : 'grab') : 'auto';
 
     return (
         <div

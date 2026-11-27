@@ -35,18 +35,18 @@ function Header() {
         <>
             <GlassSurface
                 className="header"
-                width="min(1200px, 90%)"
+                width="min(1200px, 92%)"
                 height="auto"
                 borderRadius={40}
                 borderWidth={0}
-                opacity={0.8}
-                blur={12}
-                displace={0.3}
-                distortionScale={-180}
+                opacity={0.88}
+                blur={14}
+                displace={0}
+                distortionScale={0}
                 redOffset={0}
-                greenOffset={10}
-                blueOffset={20}
-                mixBlendMode="screen"
+                greenOffset={0}
+                blueOffset={0}
+                mixBlendMode="normal"
                 style={{
                     position: 'fixed',
                     top: '20px',

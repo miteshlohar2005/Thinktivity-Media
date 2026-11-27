@@ -1,31 +1,28 @@
-/* Dither Background Layout */
+/* Application Container & Background Layout */
 .app-container {
     position: relative;
     min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #F8F0E2;
+    color: var(--text-primary, #153F30);
+    overflow-x: hidden;
 }
 
-.dither-background {
+/* Subtle, elegant ambient brand accent glow over pure Warm Cream */
+.brand-background-glow {
     position: fixed;
     top: 0;
     left: 0;
     width: 100vw;
     height: 100vh;
     z-index: 0;
+    background: radial-gradient(circle at 85% 15%, rgba(232, 109, 133, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 12% 80%, rgba(21, 63, 48, 0.04) 0%, transparent 45%),
+                #F8F0E2;
+    pointer-events: none;
 }
 
 .content-layer {
     position: relative;
     z-index: 1;
-    pointer-events: none;
-}
-
-/* Re-enable pointer events for interactive elements */
-.content-layer header,
-.content-layer main,
-.content-layer footer,
-.content-layer a,
-.content-layer button,
-.content-layer input,
-.content-layer [role="button"] {
-    pointer-events: auto;
 }

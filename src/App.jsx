@@ -6,29 +6,16 @@ import Capabilities from './components/Capabilities/Capabilities'
 import Testimonial from './components/Testimonial/Testimonial'
 import CTA from './components/CTA/CTA'
 import Footer from './components/Footer/Footer'
-import Dither from './components/Dither'
 import CalBookingButton from './components/CalBookingButton/CalBookingButton'
 import './App.css'
 
 function App() {
   return (
     <div className="app-container">
-      {/* Dither Background - Full screen, receives pointer events */}
-      <div className="dither-background">
-        <Dither
-          waveColor={[0, 0.09803921568627451, 0.8392156862745098]}
-          disableAnimation={false}
-          enableMouseInteraction={true}
-          mouseRadius={0.2}
-          colorNum={5}
-          pixelSize={2}
-          waveAmplitude={0.3}
-          waveFrequency={2.5}
-          waveSpeed={0.1}
-        />
-      </div>
+      {/* Background - Clean Warm Cream with subtle ambient brand accents */}
+      <div className="brand-background-glow" aria-hidden="true" />
 
-      {/* Content layer - pointer events pass through to Dither */}
+      {/* Content layer */}
       <div className="content-layer">
         <Header />
         <main>

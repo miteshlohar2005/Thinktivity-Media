@@ -2,59 +2,70 @@
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    padding: 1rem 2rem;
+    padding: 0.9rem 1.85rem;
     font-family: 'Clash Display', sans-serif;
-    font-weight: 500;
+    font-weight: 600;
     font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    border: 1px solid var(--border-strong);
+    border: 1px solid rgba(21, 63, 48, 0.22);
     background: transparent;
-    color: var(--text);
+    color: var(--color-primary-dark-green, #153F30);
     cursor: pointer;
-    transition: all 0.4s var(--ease-out);
+    transition: all 0.35s var(--ease-out);
     position: relative;
     overflow: hidden;
+    border-radius: 2px;
 }
 
 .btn::before {
     content: '';
     position: absolute;
     inset: 0;
-    background: var(--accent);
+    background: var(--color-primary-dark-green, #153F30);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.5s var(--ease-out-expo);
+    transition: transform 0.45s var(--ease-out-expo);
     z-index: -1;
 }
 
 .btn:hover {
-    color: var(--void);
-    border-color: var(--accent);
+    color: #FFF8EE;
+    border-color: var(--color-primary-dark-green, #153F30);
     transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(21, 63, 48, 0.12);
 }
 
 .btn:hover::before {
     transform: scaleX(1);
 }
 
+.btn:focus-visible {
+    outline: 2px solid var(--color-accent-dark-pink, #B63757);
+    outline-offset: 3px;
+}
+
 .btn-primary {
-    background: var(--accent);
-    color: var(--void);
-    border-color: var(--accent);
+    background: var(--color-primary-dark-green, #153F30);
+    color: #FFF8EE;
+    border-color: var(--color-primary-dark-green, #153F30);
+    box-shadow: 0 4px 16px rgba(21, 63, 48, 0.15);
 }
 
 .btn-primary::before {
-    background: var(--text);
+    background: var(--color-accent-dark-pink, #B63757);
 }
 
 .btn-primary:hover {
-    color: var(--void);
+    color: #FFF8EE;
+    border-color: var(--color-accent-dark-pink, #B63757);
+    box-shadow: 0 8px 24px rgba(182, 55, 87, 0.28);
 }
 
 .btn-ghost {
     border-color: transparent;
     padding: 0.75rem 0;
+    color: var(--color-primary-dark-green, #153F30);
 }
 
 .btn-ghost::before {
@@ -67,15 +78,17 @@
     bottom: 0.5rem;
     left: 0;
     width: 0;
-    height: 1px;
-    background: var(--accent);
-    transition: width 0.4s var(--ease-out);
+    height: 2px;
+    background: var(--color-accent-pink, #E86D85);
+    transition: width 0.35s var(--ease-out);
+    border-radius: 1px;
 }
 
 .btn-ghost:hover {
-    color: var(--accent);
+    color: var(--color-accent-dark-pink, #B63757);
     transform: none;
     border-color: transparent;
+    box-shadow: none;
 }
 
 .btn-ghost:hover::after {

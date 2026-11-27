@@ -1,7 +1,8 @@
 .footer {
-    padding: 3rem 0;
-    background: var(--void);
-    border-top: 1px solid var(--border);
+    padding: 3.5rem 0 2.5rem;
+    background: var(--color-surface-deep-green, #0B291E);
+    border-top: 1px solid rgba(248, 240, 226, 0.12);
+    color: #FFF8EE;
 }
 
 .footer-container {
@@ -33,25 +34,26 @@
 
 .footer-brand-title {
     font-family: 'Clash Display', sans-serif;
-    font-size: 1.25rem;
+    font-size: 1.35rem;
     font-weight: 700;
     letter-spacing: -0.01em;
-    color: var(--text);
+    color: #FFF8EE;
     text-transform: uppercase;
 }
 
 .footer-tagline {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
-    letter-spacing: 0.12em;
-    color: var(--accent);
+    letter-spacing: 0.14em;
+    color: var(--color-accent-pink, #E86D85);
     text-transform: uppercase;
+    font-weight: 600;
 }
 
 .footer-creator {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #D4E2DC;
     margin: 0;
 }
 
@@ -84,44 +86,44 @@
 
 .footer-btn-outline {
     background: transparent;
-    border: 1px solid var(--border-strong);
-    color: var(--text-secondary);
+    border: 1px solid rgba(248, 240, 226, 0.2);
+    color: #FFF8EE;
 }
 
 .footer-btn-outline:hover {
-    background: var(--elevated);
-    color: var(--text);
-    border-color: var(--accent-dim);
+    background: rgba(248, 240, 226, 0.08);
+    color: #FFF8EE;
+    border-color: var(--color-accent-pink, #E86D85);
 }
 
 .footer-btn-rect {
     background: transparent;
-    border: 1px solid var(--border-strong);
-    color: var(--text-secondary);
+    border: 1px solid rgba(248, 240, 226, 0.2);
+    color: #FFF8EE;
     border-radius: 8px;
 }
 
 .footer-btn-rect:hover {
-    background: var(--elevated);
-    color: var(--text);
-    border-color: var(--accent-dim);
+    background: rgba(248, 240, 226, 0.08);
+    color: #FFF8EE;
+    border-color: var(--color-accent-pink, #E86D85);
 }
 
 .footer-btn-primary {
-    background: #e16b49;  /* Orange from image */
-    color: #fff;
+    background: var(--color-accent-dark-pink, #B63757);
+    color: #FFF8EE;
     border: 1px solid transparent;
     border-radius: 8px;
 }
 
 .footer-btn-primary:hover {
-    background: #d15634;
+    background: #9B2945;
 }
 
 /* Divider */
 .footer-divider {
     height: 1px;
-    background: var(--border-strong);
+    background: rgba(248, 240, 226, 0.12);
     width: 100%;
     margin: 0.5rem 0;
 }
@@ -146,18 +148,19 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     padding: 0.35rem 0.85rem;
     border-radius: 9999px;
-    border: 1px solid var(--border-strong);
-    color: var(--text);
-    background: var(--elevated);
+    border: 1px solid rgba(248, 240, 226, 0.14);
+    color: #FFF8EE;
+    background: rgba(248, 240, 226, 0.06);
 }
 
 .badge-label {
-    color: var(--text-muted);
+    color: #95ADA2;
     font-size: 0.65rem;
     letter-spacing: 0.05em;
+    font-weight: 600;
 }
 
 /* Social Icons */
@@ -170,21 +173,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
     border-radius: 50%;
-    border: 1px solid var(--border-strong);
-    color: var(--text-secondary);
+    border: 1px solid rgba(248, 240, 226, 0.2);
+    color: #FFF8EE;
     transition: all 0.3s var(--ease-out);
     text-decoration: none;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     background: transparent;
 }
 
 .social-circle:hover {
-    background: var(--elevated);
-    color: var(--text);
-    border-color: var(--accent-dim);
+    background: rgba(232, 109, 133, 0.15);
+    color: var(--color-accent-pink, #E86D85);
+    border-color: var(--color-accent-pink, #E86D85);
     transform: translateY(-2px);
 }
 
