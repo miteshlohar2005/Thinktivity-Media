@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import './Header.css'
 import GlassSurface from '../GlassSurface'
 import Button from '../Button/Button'
-import logo from '../../assets/logo.png'
 
 function Header() {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -58,8 +57,10 @@ function Header() {
             >
                 <div className="container">
                     <nav className="nav">
-                        <a href="#" className="logo-link">
-                            <img src={logo} alt="AGENXY.MEDIA" className="logo" />
+                        <a href="#" className="logo-link" aria-label="Thinktivity Media">
+                            <span className="logo-wordmark">
+                                THINKTIVITY <span className="logo-wordmark-sub">MEDIA</span>
+                            </span>
                         </a>
 
                         <div className="nav-center">

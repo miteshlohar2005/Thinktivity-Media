@@ -24,7 +24,7 @@ function Footer() {
     }, [])
 
     const handleCopyEmail = () => {
-        navigator.clipboard.writeText('aryanjohnsharma@gmail.com');
+        navigator.clipboard.writeText('thinktivitymedia01@gmail.com');
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
     }
@@ -36,25 +36,23 @@ function Footer() {
                 {/* Top Section */}
                 <div className="footer-top">
                     <div className="footer-top-left">
-                        <p className="footer-creator">Created and designed by Aryan Sharma © 2026</p>
+                        <div className="footer-brand-block">
+                            <span className="footer-brand-title">Thinktivity Media</span>
+                            <span className="footer-tagline">Strategy • Creativity • Impact</span>
+                        </div>
+                        <p className="footer-creator">© 2026 Thinktivity Media. All rights reserved.</p>
                         <div className="footer-actions">
 
-                            <button onClick={handleCopyEmail} className="footer-btn footer-btn-outline">
-                                <i className={copied ? "ri-check-line" : "ri-mail-line"}></i> {copied ? "Email Copied!" : "Copy Email"}
+                            <button onClick={handleCopyEmail} className="footer-btn footer-btn-outline" aria-label="Copy email address">
+                                <i className={copied ? "ri-check-line" : "ri-mail-line"}></i> {copied ? "Email Copied!" : "thinktivitymedia01@gmail.com"}
                             </button>
                             <div className="footer-socials">
 
-                                <a href="https://aryanjohnsharma.github.io/" target="_blank" rel="noopener noreferrer" className="social-circle">
-                                    <i className="ri-global-line"></i>
+                                <a href="https://www.instagram.com/thinktivity.media/" target="_blank" rel="noopener noreferrer" className="social-circle" aria-label="Thinktivity Media Instagram">
+                                    <i className="ri-instagram-line"></i>
                                 </a>
-                                <a href="https://x.com/aryanjohnsharma" target="_blank" rel="noopener noreferrer" className="social-circle">
-                                    <i className="ri-twitter-x-line"></i>
-                                </a>
-                                <a href="https://www.youtube.com/@aryanjohnsharma" target="_blank" rel="noopener noreferrer" className="social-circle">
-                                    <i className="ri-youtube-line"></i>
-                                </a>
-                                <a href="https://t.me/aryanjohnsharma" target="_blank" rel="noopener noreferrer" className="social-circle">
-                                    <i className="ri-telegram-line"></i>
+                                <a href="mailto:thinktivitymedia01@gmail.com" className="social-circle" aria-label="Send email to Thinktivity Media">
+                                    <i className="ri-mail-send-line"></i>
                                 </a>
                             </div>
                         </div>
